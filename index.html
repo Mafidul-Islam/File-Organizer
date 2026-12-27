@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>File Organizer – Organize your files in one click</title>
+<meta name="description" content="File Organizer is open source software that sorts messy folders in one click.">
+<meta property="og:title" content="File Organizer – One click, clean folders">
+<meta property="og:description" content="Open source software that sorts your messy files in one click.">
+<meta property="og:image" content="preview.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#f7f7fc;--card:#fff;--ink:#15142b;--muted:#5d5b78;--brand:#4f46e5;--line:#e5e4f2}
+@media (prefers-color-scheme:dark){:root{--bg:#0f0e1c;--card:#19182c;--ink:#f1f0fb;--muted:#a9a7c4;--brand:#8b83ff;--line:#2c2a47}}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+.wrap{max-width:1080px;margin:auto;padding:0 20px}
+a{color:inherit;text-decoration:none}
+header{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+.logo{display:flex;gap:10px;align-items:center;font-weight:800}
+.logo img{width:36px;height:36px}
+nav{display:flex;gap:22px;color:var(--muted)}
+.hero{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:center;padding:56px 0 80px}
+.tag{display:inline-block;border:1px solid var(--line);background:var(--card);border-radius:99px;padding:4px 14px;font-size:14px;color:var(--muted)}
+h1{font-size:clamp(36px,6vw,62px);line-height:1.08;letter-spacing:-.02em;margin:18px 0}
+h1 span{color:var(--brand)}
+.lead{font-size:19px;color:var(--muted);max-width:480px}
+.btns{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
+.btn{display:inline-block;padding:14px 26px;border-radius:12px;font-weight:700;border:2px solid var(--brand);cursor:pointer;font-size:16px}
+.primary{background:var(--brand);color:#fff}
+.demo{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px;box-shadow:0 24px 60px rgba(79,70,229,.15)}
+.files{display:grid;grid-template-columns:1fr 1fr;gap:10px;min-height:230px;align-content:start}
+.file{padding:11px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;animation:pop .35s both}
+.folder{grid-column:1/-1;font-weight:700;background:var(--bg)}
+.folder small{display:block;font-weight:400;color:var(--muted)}
+@keyframes pop{from{opacity:0;transform:translateY(10px)}}
+.demo button{width:100%;margin-top:14px;font-family:inherit}
+.demo p{text-align:center;font-size:13px;color:var(--muted);margin-top:8px}
+section{padding:64px 0}
+h2{font-size:clamp(28px,4vw,38px);text-align:center;margin-bottom:36px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:26px}
+.card i{font-style:normal;font-size:30px}
+.card h3{margin:10px 0 4px}
+.card p{color:var(--muted)}
+.num{width:38px;height:38px;border-radius:50%;background:var(--brand);color:#fff;display:grid;place-items:center;font-weight:800}
+details{max-width:720px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 20px}
+summary{font-weight:700;cursor:pointer}
+details p{color:var(--muted);margin-top:8px}
+.cta{background:#4f46e5;color:#fff;border-radius:24px;text-align:center;padding:56px 24px}
+.cta .btn{background:#fff;color:#4f46e5;border-color:#fff;margin-top:8px}
+footer{text-align:center;color:var(--muted);padding:40px 0}
+@media (max-width:820px){.hero,.grid{grid-template-columns:1fr}.hero{padding-top:28px}nav{display:none}}
+@media (prefers-reduced-motion:reduce){.file{animation:none}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <a class="logo" href="#"><img src="favicon.svg" alt="">File Organizer</a>
+  <nav><a href="#features">Features</a><a href="#how">How it works</a><a href="#faq">FAQ</a><a class="gh" href="#">GitHub</a></nav>
+</header>
+
+<main>
+<div class="hero">
+  <div>
+    <span class="tag">✨ 100% Open Source</span>
+    <h1>Messy folder? <span>One click.</span> Done.</h1>
+    <p class="lead">File Organizer sorts your scattered files into neat folders, so you can find what you need without digging.</p>
+    <div class="btns">
+      <a class="btn primary dl" href="#">⬇ Download</a>
+      <a class="btn gh" href="#">View source on GitHub</a>
+    </div>
+  </div>
+  <div class="demo">
+    <div class="files" id="files" aria-live="polite"></div>
+    <button class="btn primary" id="run">Organize in one click</button>
+    <p>Demo animation – your real files are not touched.</p>
+  </div>
+</div>
+
+<section id="features">
+  <h2>Why File Organizer?</h2>
+  <div class="grid">
+    <div class="card"><i>⚡</i><h3>One click</h3><p>No manual dragging. Start it once and let it do the sorting.</p></div>
+    <div class="card"><i>🗂️</i><h3>Neat folders</h3><p>Photos, documents, videos and music each get their own place.</p></div>
+    <div class="card"><i>🔓</i><h3>Open source</h3><p>The code is public. Read it, check it and improve it.</p></div>
+  </div>
+</section>
+
+<section id="how">
+  <h2>How it works</h2>
+  <div class="grid">
+    <div class="card"><div class="num">1</div><h3>Download</h3><p>Get File Organizer using the download button.</p></div>
+    <div class="card"><div class="num">2</div><h3>Choose a folder</h3><p>Pick the folder that needs cleaning.</p></div>
+    <div class="card"><div class="num">3</div><h3>Click Organize</h3><p>Your files are sorted into folders by type.</p></div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>Questions</h2>
+  <details><summary>What does File Organizer do?</summary><p>It sorts the files in a folder into separate folders by type.</p></details>
+  <details><summary>Is it open source?</summary><p>Yes. The source code is available on GitHub.</p></details>
+  <details><summary>I found a bug. What should I do?</summary><p>Please open an issue on the GitHub repository.</p></details>
+</section>
+
+<div class="cta">
+  <h2>Ready to clean up?</h2>
+  <a class="btn dl" href="#">⬇ Download File Organizer</a>
+</div>
+</main>
+<footer>Made by Mafidul Islam · <a class="gh" href="#">GitHub</a></footer>
+</div>
+
+<script src="config.js"></script>
+<script>
+for (const [cls, url] of [["dl", DOWNLOAD_URL], ["gh", GITHUB_URL]]) {
+  document.querySelectorAll("." + cls).forEach(a => {
+    if (url) a.href = url;
+    else a.onclick = e => { e.preventDefault(); alert("Link coming soon!"); };
+  });
+}
+const messy = ["🖼️ holiday.jpg","📄 resume.pdf","🎵 song.mp3","🎬 clip.mp4","📄 notes.docx","🖼️ screenshot.png","🎬 intro.mov","🎵 voice.wav"];
+const sorted = [["🖼️ Images","holiday.jpg, screenshot.png"],["📄 Documents","resume.pdf, notes.docx"],["🎬 Videos","clip.mp4, intro.mov"],["🎵 Music","song.mp3, voice.wav"]];
+const box = document.getElementById("files"), btn = document.getElementById("run");
+let done = false;
+function draw() {
+  box.innerHTML = done
+    ? sorted.map((s, i) => `<div class="file folder" style="animation-delay:${i*.1}s">${s[0]}<small>${s[1]}</small></div>`).join("")
+    : messy.map((f, i) => `<div class="file" style="animation-delay:${i*.04}s">${f}</div>`).join("");
+  btn.textContent = done ? "↺ Make it messy again" : "Organize in one click";
+}
+btn.onclick = () => { done = !done; draw(); };
+draw();
+</script>
+</body>
+</html>
